@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concurso Hub — concurso.daclog.com.br</title>
+  <meta name="description" content="App offline pra estudar concurso público. Foco AFRFB + Controlador Interno Prudente." />
+  <link rel="canonical" href="https://concurso.daclog.com.br/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primaria: #2D4A7B;
+      --primaria-clara: #5B7BAE;
+      --primaria-fundo: #EEF2F8;
+      --acerto: #34C759;
+      --atencao: #FF9500;
+      --fundo: #F5F5F7;
+      --carta: #FFFFFF;
+      --texto-1: #1C1C1E;
+      --texto-2: #3A3A3C;
+      --texto-3: #8E8E93;
+      --borda: #E5E5EA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--fundo);
+      color: var(--texto-1);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primaria) 0%, var(--primaria-clara) 100%);
+      color: white;
+      padding: 80px 24px 100px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero .sub {
+      font-size: clamp(16px, 2vw, 20px);
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 36px;
+      background: white;
+      color: var(--primaria);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 50px rgba(0,0,0,0.25);
+    }
+    .btn-download svg { width: 24px; height: 24px; }
+    .versao {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.8;
+      letter-spacing: 0.5px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .features {
+      padding: 80px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature {
+      background: var(--carta);
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .feature h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .feature p {
+      color: var(--texto-2);
+      font-size: 14px;
+    }
+    .instrucoes {
+      background: var(--carta);
+      padding: 60px 0;
+      border-top: 1px solid var(--borda);
+    }
+    .instrucoes h2 {
+      font-family: 'Lora', serif;
+      font-size: 36px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .passos {
+      max-width: 720px;
+      margin: 0 auto;
+      list-style: none;
+      counter-reset: passo;
+    }
+    .passos li {
+      counter-increment: passo;
+      position: relative;
+      padding: 20px 24px 20px 80px;
+      margin-bottom: 16px;
+      background: var(--fundo);
+      border-radius: 12px;
+    }
+    .passos li::before {
+      content: counter(passo);
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: var(--primaria);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .passos strong { font-weight: 600; }
+    .alerta {
+      background: rgba(255, 149, 0, 0.1);
+      border-left: 3px solid var(--atencao);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 24px 0;
+      font-size: 14px;
+    }
+    code {
+      background: rgba(45, 74, 123, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 13px;
+      color: var(--primaria);
+    }
+    .footer {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--texto-3);
+      font-size: 13px;
+    }
+    .auto-update-info {
+      background: rgba(52, 199, 89, 0.08);
+      border-left: 3px solid var(--acerto);
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin: 40px 0;
+      max-width: 720px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <h1>Concurso Hub</h1>
+    <p class="sub">App offline pra estudar concurso — para Taís (Controlador Interno Prudente) e Danilo (AFRFB).</p>
+    <a id="btn-download" class="btn-download" href="https://github.com/danilocarvalho21/concursohub-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+      </svg>
+      Baixar pra Windows
+    </a>
+    <div class="versao" id="versao">Verificando última versão…</div>
+  </section>
+
+  <div class="container">
+    <section class="features">
+      <div class="feature">
+        <span class="feature-icon">🔥</span>
+        <h3>Gamificação Duolingo</h3>
+        <p>Streak diário, XP, coroas por tópico (bronze → diamante), trilhas progressivas.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📚</span>
+        <h3>20 apostilas + 882 flashcards</h3>
+        <p>Conteúdo escrito sob medida pro edital, com mnemônicos e pegadinhas FCC.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📅</span>
+        <h3>Plano de 4h líquidas/dia</h3>
+        <p>52 dias até a prova de 12/07/2026 — distribuição automática por peso da banca.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔒</span>
+        <h3>100% offline + privacidade</h3>
+        <p>Banco local SQLite. Nenhum dado vai pra cloud. Funciona sem internet.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">⚖️</span>
+        <h3>Vade Mecum integrado</h3>
+        <p>CF/88, CTN, LRF, Lei 14.133, Lei 8.112 e Lei 8.429 acessíveis offline.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔄</span>
+        <h3>Auto-update</h3>
+        <p>Quando há versão nova, o app baixa e atualiza sozinho — sem reinstalar.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="instrucoes">
+    <div class="container">
+      <h2>Como instalar — primeira vez</h2>
+      <ol class="passos">
+        <li><strong>Clique em "Baixar pra Windows"</strong> no topo da página. Vai começar download de cerca de 81 MB.</li>
+        <li><strong>Abra o instalador</strong> baixado (<code>Concurso Hub Setup X.X.X.exe</code>). O Windows pode mostrar tela azul "Windows protegeu o PC" — clique em <strong>"Mais informações"</strong> → <strong>"Executar assim mesmo"</strong> (só na primeira vez).</li>
+        <li><strong>Escolha onde instalar</strong> — pode aceitar o padrão. Avança pra próxima tela.</li>
+        <li><strong>Concluir.</strong> O app abre automaticamente.</li>
+        <li><strong>Na tela inicial</strong>, clique em <strong>"Taís"</strong> (ou "Danilo") pra entrar no perfil.</li>
+        <li><strong>Comece pelo "Hub do Concurso-Alvo"</strong> no menu inferior — ali você vê quantos dias faltam pra prova, prioridades do dia e progresso por matéria.</li>
+      </ol>
+
+      <div class="auto-update-info">
+        <strong>🔄 Como o app se atualiza sozinho:</strong>
+        <p style="margin-top: 8px;">A cada 6 horas (e sempre ao abrir) o app verifica se tem versão nova. Quando tem, aparece no menu <strong>Configurações</strong> → <strong>Atualizações</strong>. Click "Baixar" → "Reiniciar e instalar". Pronto, atualizado. Você não precisa reinstalar nada.</p>
+      </div>
+
+      <div class="alerta">
+        <strong>⚠️ Sobre o aviso "publisher unknown":</strong>
+        <p style="margin-top: 4px;">Como ainda não temos certificado de assinatura digital (custa ~$400/ano), o Windows mostra um alerta na primeira instalação e nas primeiras atualizações. É seguro — basta clicar "Mais informações" → "Executar assim mesmo".</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Concurso Hub · uso pessoal · sem fins lucrativos · feito com Claude<br>
+    <a href="https://concurso.daclog.com.br" style="color: var(--primaria);">concurso.daclog.com.br</a>
+  </div>
+
+  <script>
+    // Detecta última versão e atualiza o link + label
+    fetch('https://api.github.com/repos/danilocarvalho21/concursohub-releases/releases/latest')
+      .then(r => r.json())
+      .then(data => {
+        if (data.assets && data.assets.length > 0) {
+          const setup = data.assets.find(a => a.name.includes('Setup') && a.name.endsWith('.exe'));
+          if (setup) {
+            document.getElementById('btn-download').href = setup.browser_download_url;
+            document.getElementById('versao').textContent =
+              `Versão ${data.tag_name || data.name} · ${(setup.size / 1048576).toFixed(0)} MB`;
+          }
+        }
+      })
+      .catch(() => {
+        document.getElementById('versao').textContent = 'Repositório de releases ainda não configurado.';
+      });
+  </script>
+
+</body>
+</html>
